@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Магазин товаров для домашних животных</h1>
+    <p>Управление каталогом, корзиной, заказами и статусами доставки.</p>
+    <a class="btn" href="{% url 'product_list' %}">Перейти в каталог</a>
+    <a class="btn btn-secondary" href="{% url 'register' %}">Регистрация</a>
+</div>
+<div class="card">
+    <h2>Категории</h2>
+    <ul>
+        {% for value, label in categories %}
+            <li><a href="{% url 'product_list' %}?category={{ value }}">{{ label }}</a></li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Заказы</h1>
+    {% if can_search %}
+    <form method="get">
+        <select name="status">
+            <option value="">Все</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="client_id" value="{{ request.GET.client_id }}" placeholder="ID клиента">
+        <button type="submit" class="btn">搜索</button>
+    </form>
+    {% endif %}
+    <table>
+        <tr><th>ID</th><th>Клиент</th><th>Дата</th><th>Статус</th><th>Сумма</th><th>Действия</th></tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.client.username }}</td>
+            <td>{{ order.date }}</td>
+            <td>{{ order.status }}</td>
+            <td>{{ order.total_sum }} ₽</td>
+            <td>
+                <a class="btn" href="{% url 'order_detail' order.pk %}">详情</a>
+                {% if perms.shop.change_order %}<a class="btn" href="{% url 'order_update' order.pk %}">编辑</a>{% endif %}
+                {% if perms.shop.delete_order %}<a class="btn btn-danger" href="{% url 'order_delete' order.pk %}">删除</a>{% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">Заказов нет</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

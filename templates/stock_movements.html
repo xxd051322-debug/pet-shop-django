@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>库存流水</h1>
+    <table>
+        <tr><th>ID</th><th>Дата</th><th>Товар</th><th>Тип</th><th>Кол-во</th><th>Оператор</th><th>Примечание</th></tr>
+        {% for m in movements %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.date }}</td>
+            <td>{{ m.product.name }}</td>
+            <td>{{ m.get_movement_type_display }}</td>
+            <td>{{ m.quantity }}</td>
+            <td>{{ m.operator.username }}</td>
+            <td>{{ m.remark }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Записей нет</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

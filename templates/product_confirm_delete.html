@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>删除商品？</h1>
+    <p>Удалить «{{ object.name }}»?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">确定删除</button>
+        <a class="btn btn-secondary" href="{% url 'product_list' %}">取消</a>
+    </form>
+</div>
+{% endblock %}

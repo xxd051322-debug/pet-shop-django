@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Заказ №{{ order.id }}</h1>
+    <p>Клиент: {{ order.client.username }}</p>
+    <p>Дата: {{ order.date }}</p>
+    <p>Статус: {{ order.status }}</p>
+    <p>Сумма: {{ order.total_sum }} ₽</p>
+    <p>Адрес: {{ order.delivery_address }}</p>
+    <table>
+        <tr><th>Товар</th><th>Цена</th><th>Количество</th></tr>
+        {% for item in order.items %}
+        <tr><td>{{ item.name }}</td><td>{{ item.price }} ₽</td><td>{{ item.quantity }}</td></tr>
+        {% endfor %}
+    </table>
+    <a class="btn btn-secondary" href="{% url 'order_list' %}">Назад</a>
+</div>
+{% endblock %}

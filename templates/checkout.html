@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Оформление заказа</h1>
+    <table>
+        <tr><th>Товар</th><th>Количество</th><th>Сумма</th></tr>
+        {% for item in cart_items %}
+        <tr><td>{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>{{ item.subtotal }} ₽</td></tr>
+        {% endfor %}
+    </table>
+    <p><b>Итого: {{ total }} ₽</b></p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Подтвердить заказ</button>
+    </form>
+</div>
+{% endblock %}

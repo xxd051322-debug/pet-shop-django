@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Панель администратора</h1>
+    <p>Всего товаров: {{ products_count }}</p>
+    <p>Всего заказов: {{ orders_count }}</p>
+    <p>Новых заказов: {{ orders_new }}</p>
+    <a class="btn" href="{% url 'product_create' %}">添加商品</a>
+    <a class="btn" href="{% url 'order_list' %}">管理订单</a>
+    <a class="btn" href="{% url 'stock_receive' %}">入库</a>
+    <a class="btn" href="{% url 'stock_movements' %}">库存流水</a>
+</div>
+<div class="card">
+    <h2>低库存提醒（< {{ low_stock_threshold }}）</h2>
+    <table>
+        <tr><th>Товар</th><th>Остаток</th></tr>
+        {% for p in low_stock_products %}
+        <tr><td>{{ p.name }}</td><td style="color:red;">{{ p.stock }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">Нет товаров с низким запасом</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

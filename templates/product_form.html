@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>{% if object %}编辑商品{% else %}创建商品{% endif %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">保存</button>
+        <a class="btn btn-secondary" href="{% url 'product_list' %}">取消</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>Корзина</h1>
+    {% if cart_items %}
+    <table>
+        <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.product.price }} ₽</td>
+            <td>
+                <form method="post" action="{% url 'cart_update' item.product.pk %}">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:70px;">
+                    <button type="submit" class="btn">更新</button>
+                </form>
+            </td>
+            <td>{{ item.subtotal }} ₽</td>
+            <td><a class="btn btn-danger" href="{% url 'cart_remove' item.product.pk %}">删除</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p><b>Итого: {{ total }} ₽</b></p>
+    <a class="btn" href="{% url 'checkout' %}">去结算</a>
+    {% else %}
+    <p>Корзина пуста</p>
+    <a class="btn" href="{% url 'product_list' %}">Перейти в каталог</a>
+    {% endif %}
+</div>
+{% endblock %}

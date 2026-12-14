@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <h1>{{ product.name }}</h1>
+    <p>Категория: {{ product.get_category_display }}</p>
+    <p>Цена: {{ product.price }} ₽</p>
+    <p>Остаток: {{ product.stock }}</p>
+    <p>Для каких животных: {{ product.suitable_for }}</p>
+    <p>Назначение: {{ product.purpose|default:"—" }}</p>
+    <p>Эффект: {{ product.effect|default:"—" }}</p>
+    <p>
+        <a class="btn" href="{% url 'cart_add' product.pk %}">加入购物车</a>
+        <a class="btn btn-secondary" href="{% url 'product_list' %}">返回目录</a>
+        {% if perms.shop.change_product %}<a class="btn" href="{% url 'product_update' product.pk %}">编辑</a>{% endif %}
+        {% if perms.shop.delete_product %}<a class="btn btn-danger" href="{% url 'product_delete' product.pk %}">删除</a>{% endif %}
+    </p>
+</div>
+{% endblock %}
